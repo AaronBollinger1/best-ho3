@@ -16,6 +16,14 @@
      bollinsure.track(evt, d)  — anything else worth measuring
 
    Click tracking for tel:, mailto: and quote links wires itself on load.
+
+   AI assistants (2026-12-04). GA4 files a visit sent by ChatGPT, Perplexity,
+   Gemini, Claude or Copilot under "Referral", so an assistant-sent lead looked
+   like any other link. The referrer (or utm_source) is now matched against the
+   same list bollinsure.com/lead-events.js uses, kept for 90 days in a
+   first-party cookie that holds only the assistant's name, and added as
+   ai_source to every event this file pushes. Register ai_source as an
+   event-scoped custom dimension in GA4 to report on it.
    ========================================================================== */
 (function (w, d) {
   "use strict";
@@ -30,8 +38,65 @@
     return (w.location.hostname || "").replace(/^www\./, "").split(".")[0] || "unknown";
   }
 
+  // ── AI assistants that send visitors ────────────────────────────────────────
+  // [id, referrer hosts, utm_source values]. Same list as bollinsure.com.
+  var AI_SOURCES = [
+    ["chatgpt", ["chatgpt.com", "chat.openai.com"], ["chatgpt.com", "chatgpt"]],
+    ["perplexity", ["perplexity.ai"], ["perplexity", "perplexity.ai"]],
+    ["gemini", ["gemini.google.com", "bard.google.com"], ["gemini"]],
+    ["copilot", ["copilot.microsoft.com", "copilot.cloud.microsoft"], ["copilot"]],
+    ["claude", ["claude.ai"], ["claude", "claude.ai"]],
+    ["deepseek", ["chat.deepseek.com"], ["deepseek"]],
+    ["meta_ai", ["meta.ai"], ["meta.ai"]],
+    ["grok", ["grok.com"], ["grok"]],
+    ["mistral", ["chat.mistral.ai"], ["mistral"]],
+    ["you", ["you.com"], ["you.com"]]
+  ];
+  var AI_COOKIE = "bn_ai";
+
+  function aiSourceOf(referrer, utmSource) {
+    var m = /^[a-z]+:\/\/([^/:?#]+)/i.exec(String(referrer || ""));
+    var host = m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+    var utm = String(utmSource || "").trim().toLowerCase();
+    for (var i = 0; i < AI_SOURCES.length; i++) {
+      var hosts = AI_SOURCES[i][1];
+      for (var h = 0; h < hosts.length; h++) {
+        if (host && (host === hosts[h] || host.slice(-(hosts[h].length + 1)) === "." + hosts[h])) return AI_SOURCES[i][0];
+      }
+      if (utm && AI_SOURCES[i][2].indexOf(utm) >= 0) return AI_SOURCES[i][0];
+    }
+    return "";
+  }
+
+  function utmSourceOf(search) {
+    var m = /[?&]utm_source=([^&#]*)/.exec(String(search || ""));
+    if (!m) return "";
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
+  }
+
+  function readAiCookie() {
+    try {
+      var m = /(?:^|;\s*)bn_ai=([a-z_]{2,20})(?:;|$)/.exec(d.cookie || "");
+      return m ? m[1] : "";
+    } catch (e) { return ""; }
+  }
+
+  // This page view's assistant (if the visitor just came from one) and the one
+  // remembered from an earlier visit. First touch wins, as on bollinsure.com.
+  var aiNow = "";
+  var aiSource = "";
+  try {
+    aiNow = aiSourceOf(d.referrer, utmSourceOf(w.location && w.location.search));
+    aiSource = readAiCookie() || aiNow;
+    if (aiNow && !readAiCookie()) {
+      d.cookie = AI_COOKIE + "=" + aiNow + "; Max-Age=" + (90 * 86400) + "; Path=/; SameSite=Lax" +
+        (w.location && w.location.protocol === "https:" ? "; Secure" : "");
+    }
+  } catch (e) { /* no document or cookies here: nothing to attribute */ }
+
   function push(event, detail) {
     var payload = { event: event, brand_key: brandKey(), page_path: w.location.pathname };
+    if (aiSource) payload.ai_source = aiSource;
     for (var k in detail) if (Object.prototype.hasOwnProperty.call(detail, k)) payload[k] = detail[k];
     w.dataLayer.push(payload);
     return payload;
@@ -105,6 +170,12 @@
   w.bollinsure.track = api.track;
   w.bollinsure.formStart = api.formStart;
   w.bollinsure.gpc = GPC;   // so the privacy page's claim is verifiable, not just stated.
+  w.bollinsure.aiSource = aiSource;
+
+  // Make the assistant readable as a dataLayer variable for the Google tag, and
+  // record the landing once when this page view itself came from an assistant.
+  if (aiSource) w.dataLayer.push({ ai_source: aiSource });
+  if (aiNow) push("ai_referral", { ai_landing: true });
 
   // Delegated click tracking. Attached once, survives re-rendered wizard markup,
   // and costs nothing when nothing matches.
