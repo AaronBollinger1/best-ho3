@@ -88,6 +88,42 @@ const descOf = (h) => (h.match(/<meta\s+name=["']description["']\s+content=["'](
 const canonOf = (h, rel) => (h.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i) || [, ""])[1].trim()
   || `${SITE}/${rel.replace(/index\.html$/, "").replace(/\.html$/, "")}`.replace(/\/+$/, "/");
 
+// textContent, as seo.js's text() reads it: inline tags dropped (block ends
+// become a space), entities decoded, whitespace collapsed. Used so the baked FAQPage is the visible Q&A verbatim.
+const textOf = (frag) => frag
+  .replace(/<br\s*\/?>|<\/(p|li|div|h[1-6])>/gi, " ")
+  .replace(/<[^>]+>/g, "")
+  .replace(/&nbsp;/g, " ")
+  .replace(/&quot;/g, '"')
+  .replace(/&#0*39;|&apos;/g, "'")
+  .replace(/&lt;/g, "<")
+  .replace(/&gt;/g, ">")
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&amp;/g, "&")
+  .replace(/\s+/g, " ")
+  .trim();
+
+// Same rule as seo.js scrapeFaqs(): every .faq-item with a question (.faq-q or
+// <summary>) and an answer (.faq-a); the "+" arrow is not part of the question.
+// The runtime path never ran on these pages (inject() no-ops once the baked
+// graph exists), so without this the on-page FAQ had no FAQPage at all.
+const faqsOf = (h) => {
+  const out = [];
+  for (const [, item] of h.matchAll(/<details class="faq-item"[^>]*>([\s\S]*?)<\/details>/g)) {
+    const q = item.match(/<summary[^>]*>([\s\S]*?)<\/summary>/);
+    const a = item.match(/<div class="faq-a"[^>]*>([\s\S]*?)<\/div>/);
+    if (!q || !a) continue;
+    const question = textOf(q[1]).replace(/\s*\+\s*$/, "").trim();
+    const answer = textOf(a[1]);
+    if (question && answer) out.push({ q: question, a: answer });
+  }
+  return out.slice(0, 20);
+};
+
+// dateModified comes from the page's own visible stamp,
+// <time datetime="YYYY-MM-DD" data-updated>, so the two cannot disagree.
+const updatedOf = (h) => (h.match(/<time datetime="(\d{4}-\d{2}-\d{2})"[^>]*\bdata-updated\b/) || [, ""])[1];
+
 let written = 0, skipped = 0;
 for (const f of walk(ROOT)) {
   let html = fs.readFileSync(f, "utf8");
@@ -106,8 +142,21 @@ for (const f of walk(ROOT)) {
       ...(descOf(html) ? { description: descOf(html) } : {}),
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@id": agency["@id"] },
+      ...(updatedOf(html) ? { dateModified: updatedOf(html) } : {}),
     },
   ];
+  const faqs = faqsOf(html);
+  if (faqs.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
   const block = `<script type="application/ld+json" data-seo-graph="1">${
     JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 
