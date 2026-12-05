@@ -42,6 +42,8 @@ const AGENCY_LICENCE = '6013787';
 // not absence: a producer number must sit next to its holder's name.
 const PRODUCER_LICENCES = { '0D94699': 'Brian Bollinger', 4345268: 'Aaron Bollinger' };
 const PARENT = 'https://www.bollinsure.com/#agency';
+// The estate's own sites: never this brand's sameAs.
+const SISTER = /bollinsure\.com|bestinsuranceresearch|best[a-z0-9-]*\.com|covwell/i;
 
 const SKIP = /node_modules|[\\/]\.git|[\\/]dist/;
 function walk(d, out = []) {
@@ -176,7 +178,11 @@ const pages = files.filter((f) => f.endsWith('.html') && !/[\\/]google[^\\/]*\.h
     const [org] = orgs;
     if (!org['@id']) offenders.push(`${rel(f)}: organisation has no @id, so nothing can reference it`);
     if (org.parentOrganization?.['@id'] !== PARENT) offenders.push(`${rel(f)}: parentOrganization is not ${PARENT}`);
-    if (!Array.isArray(org.sameAs) || org.sameAs.length < 5) offenders.push(`${rel(f)}: sameAs does not link the sibling sites`);
+    // sameAs means "the same entity". Listing the sister sites there read as one business
+    // wearing several sites, so it carries only this brand's own profiles. The tie to the
+    // agency is parentOrganization by @id, checked above.
+    const sisters = [].concat(org.sameAs || []).filter((u) => SISTER.test(String(u)));
+    if (sisters.length) offenders.push(`${rel(f)}: sameAs lists sister sites (${sisters.join(', ')}); it is for this brand's own profiles only`);
   }
   assert.deepEqual(offenders, [],
     `the entity graph is inconsistent on ${offenders.length} page(s):\n  ${offenders.slice(0, 10).join('\n  ')}`);
