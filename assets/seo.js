@@ -70,7 +70,8 @@
   graph.push({
     "@type": "InsuranceAgency",
     "@id": orgId,
-    "name": OPERATOR.name,
+    // The line's own brand; the agency is the parentOrganization, by @id.
+    "name": brand.name || OPERATOR.name,
     "legalName": OPERATOR.legalName,
     "url": siteRoot + "/",
     "telephone": OPERATOR.telephone,

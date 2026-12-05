@@ -31,10 +31,17 @@ for (const [k, v] of Object.entries({ telephone: /^\+\d{7,15}$/, license: /^[0-9
   if (!v.test(OPERATOR[k])) { console.error(`bake-seo: OPERATOR.${k} = ${OPERATOR[k]} fails ${v}`); process.exit(1); }
 }
 
+// This site's own brand, from brand.js (the per-line config seo.js also reads), so the
+// organisation node is BestHO3 rather than a second copy of the agency under this
+// address. The agency itself is Bollinsure's one node, referenced by @id below.
+const brandSrc = fs.readFileSync(path.join(ROOT, "assets/brand.js"), "utf8");
+const BRAND_NAME = (brandSrc.match(/window\.BEST_BRAND = \{[\s\S]*?\bname:\s*'([^']+)'/) || [])[1];
+if (!BRAND_NAME) { console.error("bake-seo: could not read BEST_BRAND.name from assets/brand.js"); process.exit(1); }
+
 const agency = {
   "@type": "InsuranceAgency",
   "@id": `${SITE}/#organization`,
-  name: OPERATOR.name,
+  name: BRAND_NAME,
   legalName: OPERATOR.legalName,
   url: `${SITE}/`,
   telephone: OPERATOR.telephone,
@@ -48,21 +55,9 @@ const agency = {
     identifier: OPERATOR.license,
   },
   parentOrganization: { "@id": OPERATOR.parentId },
-  // The sibling sites. parentOrganization alone points up to Bollinsure but says nothing
-  // about the eight sites beside this one, so a crawler that meets bestepli.com and this
-  // site has no reason to read them as one business — and a citation earned by either
-  // accrues to neither. sameAs is the edge that makes the estate a single entity.
-  sameAs: [
-    "https://www.bollinsure.com/",
-    "https://www.bestho3.com/",
-    "https://www.bestdwellingfire.com/",
-    "https://www.bestcyberliability.com/",
-    "https://www.bestepli.com/",
-    "https://www.bestworkerscompensation.com/",
-    "https://www.bestgroupmedical.com/",
-    "https://www.bestartinsurance.com/",
-    "https://www.bestearthquakeinsurance.com/",
-  ].filter((u) => u !== `${SITE}/`),
+  // No sameAs. It means "the same entity", so listing the sister sites there read as one
+  // business wearing several sites. The tie to the agency is parentOrganization by @id;
+  // sameAs is only for this brand's own profiles, and it has none yet.
   address: {
     "@type": "PostalAddress",
     streetAddress: OPERATOR.street,
