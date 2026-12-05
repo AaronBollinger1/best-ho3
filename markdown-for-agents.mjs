@@ -5,7 +5,9 @@ function htmlToMarkdown(html, { url = '' } = {}) {
   let h = String(html ?? '');
   const title = (h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').replace(/\s+/g, ' ').trim();
   const desc = h.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)?.[1] ?? '';
-  const main = h.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? h.match(/<article[\s\S]*?<\/article>/i)?.[0] ?? h.match(/<body[\s\S]*?<\/body>/i)?.[0] ?? h;
+  // <main> when the page has one; one <article> when it is the page (several are cards); otherwise the body.
+  const body = h.match(/<body[\s\S]*?<\/body>/i)?.[0] ?? h;
+  const main = h.match(/<main[\s\S]*?<\/main>/i)?.[0] ?? ((h.match(/<article\b/gi) ?? []).length === 1 ? h.match(/<article[\s\S]*?<\/article>/i)?.[0] : null) ?? body;
   const ent = s => s.replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&hellip;/g, '…').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
   const inline = s => ent(s
     .replace(/<a\b[^>]*href=["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, t) => { const text = t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); if (!text) return ''; let abs = href; try { abs = url ? new URL(href, url).href : href; } catch { /* keep */ } return /^(mailto|tel):/.test(href) || abs ? `[${text}](${abs})` : text; })
