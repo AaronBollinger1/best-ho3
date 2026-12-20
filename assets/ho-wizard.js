@@ -923,7 +923,7 @@
     card.innerHTML = '<div class="wz-success-icon">🧳</div>' +
       '<h2>Renters (HO-4) — fastest by phone or email</h2>' +
       '<p>Renters policies are quick: contents value, liability limit, address, done. Call <a href="tel:+15622689355">562-268-9355</a> or email <a href="mailto:quotes@bollinsure.com?subject=Renters%20insurance%20quote">quotes@bollinsure.com</a> and a licensed broker will have options for you same day.</p>' +
-      '<p style="margin-top:10px;">Buying a home soon? Come back for your HO-3 — or read the <a href="/california-homeowners-insurance">California homeowners guide</a> in the meantime.</p>' +
+      '<p style="margin-top:10px;">Buying a home soon? Come back for your HO-3 — or read the <a href="/">California homeowners guide</a> in the meantime.</p>' +
       '<a href="#" class="wz-success-back" id="wz-renter-back">← Back</a>';
     card.querySelector('#wz-renter-back').addEventListener('click', (e) => { e.preventDefault(); renderOpening(mount); });
     swapCard(mount, card);
@@ -1744,7 +1744,7 @@
       '<h2>' + (signed ? 'Application signed and submitted' : 'Submitted — a broker takes it from here') + '</h2>' +
       '<p>We start shopping your ' + (state.pathway === 'landlord' ? 'DP-3' : (state.policy_form === 'HO5' ? 'HO-5' : 'HO-3')) + ' the same business day' + (wf ? ' — including the FAIR Plan + DIC pairing if the wildfire mapping calls for it' : '') + '. A copy went to your email.</p>' +
       '<p>Need us sooner? <a href="tel:+15622689355">562-268-9355</a> · <a href="mailto:quotes@bollinsure.com">quotes@bollinsure.com</a></p>' +
-      '<a class="wz-success-back" href="/california-homeowners-insurance">Read the California homeowners guide →</a>' +
+      '<a class="wz-success-back" href="/">Read the California homeowners guide →</a>' +
       '</div>';
   }
 
