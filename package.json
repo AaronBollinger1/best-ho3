@@ -5,13 +5,14 @@
   "type": "module",
   "description": "BestHO3 \u2014 California homeowners (HO-3) insurance guide, indication, ACORD 80 application, PDF, and broker submission workflow",
   "scripts": {
-    "test": "node scripts/bake-seo.mjs && node scripts/smoke-ho-application.mjs && node scripts/test-lead-events.mjs && node scripts/test-tcpa-consent.mjs && node scripts/social-proof.test.mjs && node scripts/test-brand-mail.mjs && node scripts/test-lead-events-ai.mjs",
+    "test": "node scripts/bake-seo.mjs && node scripts/test-structured-data.mjs && node scripts/smoke-ho-application.mjs && node scripts/test-lead-events.mjs && node scripts/test-tcpa-consent.mjs && node scripts/social-proof.test.mjs && node scripts/test-brand-mail.mjs && node scripts/test-lead-events-ai.mjs",
     "test:fields": "node scripts/verify-acord80-fieldmap.mjs",
     "test:provider": "node scripts/test-personal-lines-provider.mjs",
     "test:guard": "node scripts/test-request-guard.mjs",
     "test:dp3": "node scripts/test-line-dp3.mjs",
     "build:dist": "node scripts/build.mjs",
     "seo:bake": "node scripts/bake-seo.mjs",
+    "seo:dates": "node scripts/refresh-page-dates.mjs",
     "test:brand-mail": "node scripts/test-brand-mail.mjs"
   },
   "dependencies": {

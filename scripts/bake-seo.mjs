@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { qaPairs, isNoindex } from "./lib/page-understanding.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.bestho3.com";
@@ -112,12 +113,22 @@ const faqsOf = (h) => {
     const answer = textOf(a[1]);
     if (question && answer) out.push({ q: question, a: answer });
   }
-  return out.slice(0, 20);
+  if (out.length) return out.slice(0, 20);
+  // No FAQ component: most guides end with a "Frequently asked" h2 and one h3 question per answer.
+  // Read those visible pairs (headings ending in "?", call-to-action headings left out). Three or more,
+  // or no FAQPage; never on a noindex page.
+  if (isNoindex(h)) return [];
+  const pairs = qaPairs(h);
+  return pairs.length >= 3 ? pairs.map(({ q, a }) => ({ q, a })) : [];
 };
 
 // dateModified comes from the page's own visible stamp,
 // <time datetime="YYYY-MM-DD" data-updated>, so the two cannot disagree.
-const updatedOf = (h) => (h.match(/<time datetime="(\d{4}-\d{2}-\d{2})"[^>]*\bdata-updated\b/) || [, ""])[1];
+// With no stamp: the last commit that changed the page's visible text, from the committed
+// scripts/data/page-dates.json (node scripts/refresh-page-dates.mjs rewrites it from git).
+const PAGE_DATES = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/data/page-dates.json"), "utf8")).pages;
+const updatedOf = (h, rel) => (h.match(/<time datetime="(\d{4}-\d{2}-\d{2})"[^>]*\bdata-updated\b/) || [, ""])[1]
+  || PAGE_DATES[rel] || "";
 
 let written = 0, skipped = 0;
 for (const f of walk(ROOT)) {
@@ -137,7 +148,7 @@ for (const f of walk(ROOT)) {
       ...(descOf(html) ? { description: descOf(html) } : {}),
       isPartOf: { "@id": `${SITE}/#website` },
       about: { "@id": agency["@id"] },
-      ...(updatedOf(html) ? { dateModified: updatedOf(html) } : {}),
+      ...(updatedOf(html, rel) ? { dateModified: updatedOf(html, rel) } : {}),
     },
   ];
   const faqs = faqsOf(html);
@@ -156,8 +167,8 @@ for (const f of walk(ROOT)) {
     JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 
   html = /data-seo-graph/.test(html)
-    ? html.replace(/<script type="application\/ld\+json" data-seo-graph="1">[\s\S]*?<\/script>/, block)
-    : html.replace(/<\/head>/i, `${block}\n</head>`);
+    ? html.replace(/<script type="application\/ld\+json" data-seo-graph="1">[\s\S]*?<\/script>/, () => block)
+    : html.replace(/<\/head>/i, () => `${block}\n</head>`);
 
   fs.writeFileSync(f, html);
   written++;
