@@ -14,7 +14,6 @@
 
 ## Key pages
 - / — homepage + HO-3 pricing indication wizard
-- /california-homeowners-insurance — the comprehensive guide
 - /ho3-vs-ho5 — HO-3 vs HO-5 comparison
 - /landlord-dp3 — landlords & investment property (DP-3)
 - /cost — what drives a California homeowners premium
@@ -27,7 +26,7 @@
 
 ## Guide library (63 pages, all linked from /)
 - Coverage deep dives: /coverage-a-dwelling, /coverage-b-other-structures, /coverage-c-personal-property, /coverage-d-loss-of-use, /personal-liability-coverage-e, /medical-payments-coverage-f
-- Concepts: /deductibles, /replacement-cost-vs-actual-cash-value, /extended-replacement-cost, /what-is-an-ho3-policy, /open-perils-vs-named-perils, /scheduled-personal-property, /umbrella-insurance, /ho3-vs-ho6-condo, /ho3-vs-dp3
+- Concepts: /deductibles, /replacement-cost-vs-actual-cash-value, /extended-replacement-cost, /what-is-an-ho3-policy, /open-perils-vs-named-perils, /scheduled-personal-property, /ho3-vs-ho6-condo, /ho3-vs-dp3
 - Wildfire & the CA market: /california-wildfire-insurance, /safer-from-wildfires-discounts, /fair-plan-plus-dic, /california-insurance-crisis, /wildfire-mitigation-checklist, /california-home-hardening
 - Excluded perils: /earthquake-insurance-california, /flood-insurance-california
 - Underwriting factors: /roof-types-and-insurance, /roof-age, /knob-and-tube-wiring, /aluminum-wiring, /electrical-panels-insurance, /galvanized-and-polybutylene-plumbing, /swimming-pool-insurance, /dog-breeds-and-liability, /home-security-discounts, /older-homes-insurance

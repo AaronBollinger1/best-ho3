@@ -8,6 +8,36 @@
   },
   "redirects": [
     {
+      "source": "/dp3",
+      "destination": "https://www.bestdwellingfire.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dp3.html",
+      "destination": "https://www.bestdwellingfire.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/california-homeowners-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/california-homeowners-insurance.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/umbrella-insurance",
+      "destination": "/personal-liability-coverage-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/umbrella-insurance.html",
+      "destination": "/personal-liability-coverage-e",
+      "statusCode": 301
+    },
+    {
       "source": "/quote",
       "destination": "/apply",
       "permanent": true
