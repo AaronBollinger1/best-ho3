@@ -1764,6 +1764,8 @@
       clearDraft();
       emit('submitted', { signed: false });
       card.innerHTML = successHTML(false);
+      // The server has the submission: count the lead, as the signed path does.
+      try { if (window.bollinsure && window.bollinsure.lead) window.bollinsure.lead({ lead_type: state.pathway === 'landlord' ? 'dp3' : 'ho3' }); } catch (e) {}
     } catch (e) {
       if (err) { err.textContent = (e && e.message ? e.message : 'Submission failed.') + ' You can retry, or call 562-268-9355.'; err.classList.add('show'); }
       btns.forEach(b => { b.disabled = false; });
