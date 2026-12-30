@@ -10,29 +10,29 @@
 ## Policy forms covered
 - HO-3 (special form) — the standard owner-occupied homeowners policy; open-perils on the dwelling, named-perils on contents. This site's primary focus.
 - HO-5 (comprehensive form) — broader open-perils coverage on both dwelling and contents; higher cost, better value for higher-value or well-maintained homes. See https://www.bestho5.com.
-- DP-3 (dwelling fire, special form) — for landlords and non-owner-occupied / investment properties. See /landlord-dp3.
+- DP-3 (dwelling fire, special form) — for landlords and non-owner-occupied / investment properties. See [/landlord-dp3](https://www.bestho3.com/landlord-dp3).
 
 ## Key pages
-- / — homepage + HO-3 pricing indication wizard
-- /ho3-vs-ho5 — HO-3 vs HO-5 comparison
-- /landlord-dp3 — landlords & investment property (DP-3)
-- /cost — what drives a California homeowners premium
-- /coverage — what an HO-3 policy covers (Coverages A–F)
-- /california-fair-plan — the FAIR Plan and wildfire-risk market of last resort
-- /carriers — carrier and market access
-- /faq — common questions, answered by a licensed broker
-- /glossary — 60 homeowners insurance terms in plain English
-- /replacement-cost-estimator — interactive Coverage A (rebuild cost) estimator; a broker-verified starting point that hands off into the bindable ACORD 80 application
+- [/](https://www.bestho3.com/) — homepage + HO-3 pricing indication wizard
+- [/ho3-vs-ho5](https://www.bestho3.com/ho3-vs-ho5) — HO-3 vs HO-5 comparison
+- [/landlord-dp3](https://www.bestho3.com/landlord-dp3) — landlords & investment property (DP-3)
+- [/cost](https://www.bestho3.com/cost) — what drives a California homeowners premium
+- [/coverage](https://www.bestho3.com/coverage) — what an HO-3 policy covers (Coverages A–F)
+- [/california-fair-plan](https://www.bestho3.com/california-fair-plan) — the FAIR Plan and wildfire-risk market of last resort
+- [/carriers](https://www.bestho3.com/carriers) — carrier and market access
+- [/faq](https://www.bestho3.com/faq) — common questions, answered by a licensed broker
+- [/glossary](https://www.bestho3.com/glossary) — 60 homeowners insurance terms in plain English
+- [/replacement-cost-estimator](https://www.bestho3.com/replacement-cost-estimator) — interactive Coverage A (rebuild cost) estimator; a broker-verified starting point that hands off into the bindable ACORD 80 application
 
 ## Guide library (63 pages, all linked from /)
-- Coverage deep dives: /coverage-a-dwelling, /coverage-b-other-structures, /coverage-c-personal-property, /coverage-d-loss-of-use, /personal-liability-coverage-e, /medical-payments-coverage-f
-- Concepts: /deductibles, /replacement-cost-vs-actual-cash-value, /extended-replacement-cost, /what-is-an-ho3-policy, /open-perils-vs-named-perils, /scheduled-personal-property, /ho3-vs-ho6-condo, /ho3-vs-dp3
-- Wildfire & the CA market: /california-wildfire-insurance, /safer-from-wildfires-discounts, /fair-plan-plus-dic, /california-insurance-crisis, /wildfire-mitigation-checklist, /california-home-hardening
-- Excluded perils: /earthquake-insurance-california, /flood-insurance-california
-- Underwriting factors: /roof-types-and-insurance, /roof-age, /knob-and-tube-wiring, /aluminum-wiring, /electrical-panels-insurance, /galvanized-and-polybutylene-plumbing, /swimming-pool-insurance, /dog-breeds-and-liability, /home-security-discounts, /older-homes-insurance
-- Situations: /first-time-home-buyer, /switching-home-insurance, /non-renewal-what-to-do, /vacant-home-insurance, /seasonal-second-home, /short-term-rental-airbnb, /home-business-insurance, /new-construction-insurance
-- Process: /how-to-file-a-claim, /home-insurance-inspection, /how-much-dwelling-coverage, /lower-your-premium, /escrow-and-lenders
-- California regions: /los-angeles, /orange-county, /san-diego, /san-francisco-bay-area, /sacramento, /inland-empire, /central-valley, /central-coast
+- Coverage deep dives: [/coverage-a-dwelling](https://www.bestho3.com/coverage-a-dwelling), [/coverage-b-other-structures](https://www.bestho3.com/coverage-b-other-structures), [/coverage-c-personal-property](https://www.bestho3.com/coverage-c-personal-property), [/coverage-d-loss-of-use](https://www.bestho3.com/coverage-d-loss-of-use), [/personal-liability-coverage-e](https://www.bestho3.com/personal-liability-coverage-e), [/medical-payments-coverage-f](https://www.bestho3.com/medical-payments-coverage-f)
+- Concepts: [/deductibles](https://www.bestho3.com/deductibles), [/replacement-cost-vs-actual-cash-value](https://www.bestho3.com/replacement-cost-vs-actual-cash-value), [/extended-replacement-cost](https://www.bestho3.com/extended-replacement-cost), [/what-is-an-ho3-policy](https://www.bestho3.com/what-is-an-ho3-policy), [/open-perils-vs-named-perils](https://www.bestho3.com/open-perils-vs-named-perils), [/scheduled-personal-property](https://www.bestho3.com/scheduled-personal-property), [/ho3-vs-ho6-condo](https://www.bestho3.com/ho3-vs-ho6-condo), [/ho3-vs-dp3](https://www.bestho3.com/ho3-vs-dp3)
+- Wildfire & the CA market: [/california-wildfire-insurance](https://www.bestho3.com/california-wildfire-insurance), [/safer-from-wildfires-discounts](https://www.bestho3.com/safer-from-wildfires-discounts), [/fair-plan-plus-dic](https://www.bestho3.com/fair-plan-plus-dic), [/california-insurance-crisis](https://www.bestho3.com/california-insurance-crisis), [/wildfire-mitigation-checklist](https://www.bestho3.com/wildfire-mitigation-checklist), [/california-home-hardening](https://www.bestho3.com/california-home-hardening)
+- Excluded perils: [/earthquake-insurance-california](https://www.bestho3.com/earthquake-insurance-california), [/flood-insurance-california](https://www.bestho3.com/flood-insurance-california)
+- Underwriting factors: [/roof-types-and-insurance](https://www.bestho3.com/roof-types-and-insurance), [/roof-age](https://www.bestho3.com/roof-age), [/knob-and-tube-wiring](https://www.bestho3.com/knob-and-tube-wiring), [/aluminum-wiring](https://www.bestho3.com/aluminum-wiring), [/electrical-panels-insurance](https://www.bestho3.com/electrical-panels-insurance), [/galvanized-and-polybutylene-plumbing](https://www.bestho3.com/galvanized-and-polybutylene-plumbing), [/swimming-pool-insurance](https://www.bestho3.com/swimming-pool-insurance), [/dog-breeds-and-liability](https://www.bestho3.com/dog-breeds-and-liability), [/home-security-discounts](https://www.bestho3.com/home-security-discounts), [/older-homes-insurance](https://www.bestho3.com/older-homes-insurance)
+- Situations: [/first-time-home-buyer](https://www.bestho3.com/first-time-home-buyer), [/switching-home-insurance](https://www.bestho3.com/switching-home-insurance), [/non-renewal-what-to-do](https://www.bestho3.com/non-renewal-what-to-do), [/vacant-home-insurance](https://www.bestho3.com/vacant-home-insurance), [/seasonal-second-home](https://www.bestho3.com/seasonal-second-home), [/short-term-rental-airbnb](https://www.bestho3.com/short-term-rental-airbnb), [/home-business-insurance](https://www.bestho3.com/home-business-insurance), [/new-construction-insurance](https://www.bestho3.com/new-construction-insurance)
+- Process: [/how-to-file-a-claim](https://www.bestho3.com/how-to-file-a-claim), [/home-insurance-inspection](https://www.bestho3.com/home-insurance-inspection), [/how-much-dwelling-coverage](https://www.bestho3.com/how-much-dwelling-coverage), [/lower-your-premium](https://www.bestho3.com/lower-your-premium), [/escrow-and-lenders](https://www.bestho3.com/escrow-and-lenders)
+- California regions: [/los-angeles](https://www.bestho3.com/los-angeles), [/orange-county](https://www.bestho3.com/orange-county), [/san-diego](https://www.bestho3.com/san-diego), [/san-francisco-bay-area](https://www.bestho3.com/san-francisco-bay-area), [/sacramento](https://www.bestho3.com/sacramento), [/inland-empire](https://www.bestho3.com/inland-empire), [/central-valley](https://www.bestho3.com/central-valley), [/central-coast](https://www.bestho3.com/central-coast)
 
 ## Contact
 - Brokerage: quotes@bollinsure.com / 562-268-9355
