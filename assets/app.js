@@ -218,7 +218,7 @@
       if (!target) return;
       e.preventDefault();
       var offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
-      var top = target.getBoundingClientRect().top + window.scrollY - offset - 16;
+      var top = target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(target).scrollMarginTop) || offset + 16); // the style of the target decides, if it has one
       window.scrollTo({ top: top, behavior: reducedMotion ? 'auto' : 'smooth' });
     });
   });
