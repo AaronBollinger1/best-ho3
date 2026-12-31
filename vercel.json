@@ -56,6 +56,22 @@
   "headers": [
     {
       "source": "/(.*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "max-image-preview:large"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
       "headers": [
         {
           "key": "Strict-Transport-Security",
