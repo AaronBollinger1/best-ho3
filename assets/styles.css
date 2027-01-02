@@ -1591,6 +1591,8 @@ h1,h2,h3,h4 {
 
 /* --- Quote section (embedded wizard) --- */
 #quote { scroll-margin-top: calc(var(--nav-h) + 12px); }
+/* On a phone a quote button lands on the first question, not on the heading above it. */
+@media (max-width: 640px) { #quote { scroll-margin-top: -337px; } }
 .quote-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) 360px;
